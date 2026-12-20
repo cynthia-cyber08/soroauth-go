@@ -36,6 +36,6 @@
     "verify:prebuilds": "node scripts/verify-prebuilds.mjs"
   },
   "devDependencies": {
-    "node-gyp": "^13.1.0"
+    "node-gyp": "^13.2.0"
   }
 }
