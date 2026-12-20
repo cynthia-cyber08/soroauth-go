@@ -77,7 +77,7 @@ output "service_endpoint" {
 
 ## CI
 
-`.github/workflows/terraform.yml` runs `terraform validate` and
+The `terraform` job in `.github/workflows/ci.yml` runs `terraform validate` and
 `terraform fmt -check` on every pull request that touches `terraform/**`. No
 `terraform apply` runs in CI; deployment requires explicit credentials in a
 dedicated environment.
