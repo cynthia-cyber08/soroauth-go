@@ -326,10 +326,13 @@ jobs:
           go-version-file: go.mod
           check-latest: true
       - name: flag workflow edits that this pull request will not run
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.base_ref }}
         run: |
           go run ./scripts/cilocal -pr-workflows \
-            -base "${{ github.event.pull_request.base.sha }}" \
-            -base-branch "${{ github.base_ref }}"
+            -base "$PR_BASE_SHA" \
+            -base-branch "$PR_BASE_REF"
 
   browser-offline:
     name: no request after load
